@@ -24,6 +24,7 @@ import {
 import { useColorScheme } from 'nativewind';
 import * as React from 'react';
 import { Image, type ImageStyle, View } from 'react-native';
+import { PortalHost } from '@rn-primitives/portal';
 
 const LOGO = {
   light: require('@/assets/images/react-native-reusables-light.png'),
@@ -63,11 +64,12 @@ export default function Screen() {
               </Button>
             </DialogTrigger>
             <DialogContent className="w-72">
+              <PortalHost name="select-portal" />
               <Select>
                 <SelectTrigger>
                   <SelectValue placeholder="Domain" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent portalHost="select-portal">
                   <NativeSelectScrollView>
                     {domains.map((domain) => (
                       <SelectItem key={domain} label={domain} value={domain}>
