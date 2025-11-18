@@ -3,6 +3,24 @@ import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { Link, Stack } from 'expo-router';
 import { MoonStarIcon, StarIcon, SunIcon } from 'lucide-react-native';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+} from "@/components/ui/dialog"
+
+import {
+  NativeSelectScrollView,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { useColorScheme } from 'nativewind';
 import * as React from 'react';
 import { Image, type ImageStyle, View } from 'react-native';
@@ -23,6 +41,12 @@ const IMAGE_STYLE: ImageStyle = {
   width: 76,
 };
 
+const domains = [
+  "google.com",
+  "yahoo.com",
+  "bing.com"
+]
+
 export default function Screen() {
   const { colorScheme } = useColorScheme();
 
@@ -32,6 +56,30 @@ export default function Screen() {
       <View className="flex-1 items-center justify-center gap-8 p-4">
         <Image source={LOGO[colorScheme ?? 'light']} style={IMAGE_STYLE} resizeMode="contain" />
         <View className="gap-2 p-4">
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button className="bg-blue-500">
+                <Text>Open Dialog</Text>
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="w-72">
+              <Select>
+                <SelectTrigger>
+                  <SelectValue placeholder="Domain" />
+                </SelectTrigger>
+                <SelectContent>
+                  <NativeSelectScrollView>
+                    {domains.map((domain) => (
+                      <SelectItem key={domain} label={domain} value={domain}>
+                        {domain}
+                      </SelectItem>
+                    ))}
+                  </NativeSelectScrollView>
+                </SelectContent>
+              </Select>
+            </DialogContent>
+          </Dialog>
+
           <Text className="ios:text-foreground font-mono text-sm text-muted-foreground">
             1. Edit <Text variant="code">app/index.tsx</Text> to get started.
           </Text>
